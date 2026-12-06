@@ -29,10 +29,24 @@ missing feature is acceptable; retain the test in the final suite.
 - Requirement and retained test: R1, test_batch_calculator.py/test_process_calculation
 - Expected result and actual failure: Expected: "OK", 8, "" Actual: NotImplementedError
 - Before/fix commits: dfa4a10f05534d6270a236d6662ce6ccfe671bb3/824a636b29bd126fd13b1546f2f58fd513ec9516
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Failing/passing local runs: 
+      - Command: python3 -m pytest -v
+      - Before fix: 1 failed, test_process_calculation failed with NotImplementedError
+        Saved: evidence/local-before.txt
+      - After fix: All tests passed
+        Saved: evidence/local-after.txt
+- Failing/passing CI runs: 
+      - Before: https://github.com/sydneyjanemagbanua-netizen/calculator/actions/runs/47641476156, commit:dfa4a10f05534d6270a236d6662ce6ccfe671bb3
+        Saved: evidence/ci-before.png evidence/before-commit.txt
+      - After: https://github.com/sydneyjanemagbanua-netizen/calculator/actions/runs/47649381235, commit: 824a636b29bd126fd13b1546f2f58fd513ec9516
+        Saved: evidence/ci-after.png evidence/fix-commit.txt
+- CI diagnosis: 
+      - Event: Push to coursework-v2
+      - Runs on: python -m pytest -v
+      - Failed: Error: Process completed with exit code 1.
+      - Log: FAILED test_batch_calculator.py::test_process_calculation - NotImplementedError: Complete process_calculation for the coursework
+- Cause and implementation fix: 
+      - IN batch_calculator, the function was not implemented with the necessary steps to carry out add, subtract, multiply, divide. Changed and updated it to include these functions and o return errors for zero division, ensuring the numberis within the given range and that it was not more than 3 decimal places. The test itself was not changed, only process_calculation in batch_calculator.py
 
 ## 3. Repeatable checks and local hook
 
@@ -47,9 +61,14 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
+- Native normal/mixed runs: 
+     - Commands: python3 batch_runner.py data/normal.csv results.csv
+                 python3 batch_runner.py data/mixed.csv mixed-results.csv > evidence/mixed-summary.txt 2> evidence/mixed-errors.txt
+     - Outcomes: normal: Processed 6 records: 6 succeeded, 0 failed.
+                 mixed:  Processed 8 records: 4 succeeded, 4 failed.
+     - Saved: evidence/mixed-summary.txt, evidence/mixed-errors.txt, evidence/mixed-results.csv
+- Container build/run commands and image tag: [PENDING: README reference or commands]
+- Input/output transfer: [PENDING: how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
 - Python version and Docker environment: [what you used]
 
