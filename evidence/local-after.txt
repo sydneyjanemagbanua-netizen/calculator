@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/rober239/h-drive/calculator
+collecting ... collected 16 items
+
+CalculatorMaster/tests/lcm_test.py::test_initial PASSED                  [  6%]
+CalculatorMaster/tests/null_test.py::test_initial PASSED                 [ 12%]
+CalculatorMaster/tests/test_NthRoot.py::test_initial PASSED              [ 18%]
+CalculatorMaster/tests/test_log_base_10.py::test_initial PASSED          [ 25%]
+CalculatorMaster/tests/test_multiply.py::test_initial PASSED             [ 31%]
+CalculatorMaster/tests/test_natural_log.py::test_initial PASSED          [ 37%]
+CalculatorMaster/tests/test_power.py::test_initial PASSED                [ 43%]
+CalculatorMaster/tests/test_subtract.py::test_subtract PASSED            [ 50%]
+CalculatorMaster/tests/test_triangle_area.py::test_initial PASSED        [ 56%]
+test_batch_calculator.py::test_process_calculation PASSED                [ 62%]
+test_calculator.py::test_add PASSED                                      [ 68%]
+test_calculator.py::test_divide PASSED                                   [ 75%]
+test_calculator.py::test_subtract PASSED                                 [ 81%]
+test_calculator.py::test_multiply PASSED                                 [ 87%]
+test_calculator.py::test_divide_uneven PASSED                            [ 93%]
+test_calculator.py::test_circleArea PASSED                               [100%]
+
+============================== 16 passed in 0.16s ==============================
