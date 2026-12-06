@@ -16,19 +16,19 @@ submit the final CI run as a separate PDF or screenshot.
 
 ## 1. Starting point and Git review
 
-- Starting commit: [hash before coursework changes]
-- Reused lab files, tests and examples: [identify and acknowledge]
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
-- Self-review: [what you checked in the diff and the outcome]
+- Starting commit: 53892b744496e70cad09c90f88cdcade7efe5ecc
+- Reused lab files, tests and examples: calculator.py, check.sh, Dockerfile, exam.uraz, math_exam.py, README.md, REQUIREMENTS.md, requirements-dev.txt, run.sh, test_calculator.py, batch_calculator.py, batch_runner.py, data/, EVIDENCE.md 
+- Feature branch and PR: [coursework-v2, PENDING : URL and saved PR file in evidence/]
+- Self-review: [PENDING : what you checked in the diff and the outcome]
 
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
+- Requirement and retained test: R1, test_batch_calculator.py/test_process_calculation
+- Expected result and actual failure: Expected: "OK", 8, "" Actual: NotImplementedError
+- Before/fix commits: dfa4a10f05534d6270a236d6662ce6ccfe671bb3/824a636b29bd126fd13b1546f2f58fd513ec9516
 - Failing/passing local runs: [commands, outcomes and saved log paths]
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
 - CI diagnosis: [event, runner, job, failed step and useful log message]
