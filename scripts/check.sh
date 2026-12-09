@@ -1,6 +1,6 @@
-#1/bin/bash
+#!/bin/bash
 set -e
-cd -- "$(dirname -- "$0")"
+cd -- "$(dirname -- "$0")/.."
 echo "=== Calculator quality gate ==="
 python3 -m pytest -v
-echo "QUALITY GATE PASSED"
+echo "Passed all tests"

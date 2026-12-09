@@ -18,8 +18,11 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 53892b744496e70cad09c90f88cdcade7efe5ecc
 - Reused lab files, tests and examples: calculator.py, check.sh, Dockerfile, exam.uraz, math_exam.py, README.md, REQUIREMENTS.md, requirements-dev.txt, run.sh, test_calculator.py, batch_calculator.py, batch_runner.py, data/, EVIDENCE.md 
-- Feature branch and PR: [coursework-v2, PENDING : URL and saved PR file in evidence/]
-- Self-review: [PENDING : what you checked in the diff and the outcome]
+- Feature branch and PR: 
+      - Branch: coursework-v2 
+      - URL: https://github.com/sydneyjanemagbanua-netizen/calculator/pull/6
+      - Saved: evidence/pull-request-github.pdf
+- Self-review: ci.yml was updated to include the coursework-v2 branch. batch_calculator.py was updated to test for errors and to call the functions from calculator.py to carry out the equations. test_batch_calculator.py was updated to include test cases for each operation, and to test for errors.
 
 ## 2. Test failure, diagnosis and fix
 
@@ -70,7 +73,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Container build/run commands and image tag: [PENDING: README reference or commands]
 - Input/output transfer: [PENDING: how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Python version and Docker environment: Python 3.12.3, podman version 4.9.3
 
 ## 5. Container checks in CI during development
 
