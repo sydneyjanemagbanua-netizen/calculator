@@ -1,0 +1,8 @@
+row,status,result,error_code
+1,OK,8.0,
+2,OK,-5.0,
+3,OK,10.0,
+4,OK,4.5,
+5,OK,10.0,
+6,ERROR,,DIVISION_BY_ZERO
+7,OK,10.0,
