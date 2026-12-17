@@ -1,1 +1,24 @@
-#add comments later
+.git/
+
+venv/
+.venv/
+
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+.pytest_cache/
+
+*~
+.Rhistory
+
+evidence/
+results/
+results.csv
+mixed-results.csv
+
+# unrelated
+SCCM4910_Coursework_Student_Pack/
+CalculatorMaster/
+docker.image/
