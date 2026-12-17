@@ -25,4 +25,4 @@ jobs:
       - name: Build Docker image
         run: docker build -t batch-calculator:1.0 -f Dockerfile .
       - name: Run Docker smoke check
-        run: ./scripts/smoke_check.sh
+        run: bash ./scripts/smoke_check.sh
