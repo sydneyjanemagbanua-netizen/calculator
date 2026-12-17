@@ -17,7 +17,7 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: 53892b744496e70cad09c90f88cdcade7efe5ecc
-- Reused lab files, tests and examples: calculator.py, check.sh, Dockerfile, exam.uraz, math_exam.py, README.md, REQUIREMENTS.md, requirements-dev.txt, run.sh, test_calculator.py, batch_calculator.py, batch_runner.py, data/, EVIDENCE.md 
+- Reused lab files, tests and examples: calculator.py, check.sh, Dockerfile, README.md, requirements-dev.txt, test_calculator.py, batch_calculator.py, batch_runner.py, data/, EVIDENCE.md 
 - Feature branch and PR: 
       - Branch: coursework-v2 
       - URL: https://github.com/sydneyjanemagbanua-netizen/calculator/pull/6
@@ -53,12 +53,17 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
-
+- Common check script: scripts/check.sh Run locally using: ./scripts/check.sh The script changes to the repository root, runs python3 -m pytest -v, and stops when the test fails. CI also runs this script befoer building the contaier image.
+- Prerequisites and hook installation: .git/hooks/pre-commit. The executable hook allows for the quality checks to be run automatically befoer each commit attempt. Python 3 and the project test dependencies must be installed. The pre-commit hook is located at .git/hooks/pre-commit and runs ./scripts/check.sh. The tracked hook template is hooks/pre-commit. 
+INstallation instructions:
+cp hooks/pre-commit .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+chmod +x hooks/pre-commit scripts/check.sh
+.git/hooks/pre-commit
+- Blocked commit attempt: no evidence
+- Permitted commit after the fix: PDF of successful CI run, commit hash: 0bedc35.
+found in: calculator/add check script and hook
+- Hook limitations and independent CI checks: The pre-commit hooks provide early feedback by running tests before a commit is created. However, local hooks can be bypassed or disabled, so they cannot guarantee that every change is tested. CI independently runs the checks on github when changes are pushed or a pull request is opened. 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
@@ -70,23 +75,37 @@ commit attempt has no new commit hash; identify its base commit and changes.
      - Outcomes: normal: Processed 6 records: 6 succeeded, 0 failed.
                  mixed:  Processed 8 records: 4 succeeded, 4 failed.
      - Saved: evidence/mixed-summary.txt, evidence/mixed-errors.txt, evidence/mixed-results.csv
-- Container build/run commands and image tag: [PENDING: README reference or commands]
-- Input/output transfer: [PENDING: how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
+- Container build/run commands and image tag: 
+build commit: da0cb1277ffd0c42949646314d0e67c6ed671a83
+build image: podman build -t batch-calculator:1.0 .
+inspect image contents: podman run --rm batch-calculator:1.0 ls -a /app
+container batch run: podman run --rm -v "$PWD:/app" batch-calculator python batch_runner.py data/normal.csv data/normal_expected.csv
+smoke test: ./scripts/smoke_check.sh
+Image tag: batch-calculator:1.0.
+- Input/output transfer: An earlier normal batch run was run using podman run --rm -v "$PWD:/app" batch-calculator python batch_runner.py data/normal.csv data/normal_expected.csv.
+The volume mount makes the repository files available inside the container at /app. This allows the container to read the input CSV and write its output where it can also be accessed.
+The smoke check uses a temporary output directory monuted at /output to retrieve ND compare the generated CSV.
+- Mixed-run interpretation: The mixed batch contained valid and invalid calculations. 4 of the 8 records succeeded and the others failed. The runner continued procsesing after errors, allowing later valid calculations to be completed rather than stopping the entire batch.
 - Python version and Docker environment: Python 3.12.3, podman version 4.9.3
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: The smoke test workflow was added (2aa6fdf) and subsequently updated (734361a) to run the smoke check script through bash. The expected output test was deliberately made incorrect and corrected.
+First succesful push URL: https://github.com/sydneyjanemagbanua-netizen/calculator/actions/runs/50057666027
+Testing errorURL : https://github.com/sydneyjanemagbanua-netizen/calculator/actions/runs/50065571196
+Fixing error URL: https://github.com/sydneyjanemagbanua-netizen/calculator/actions/runs/50066067293
+- Test gate, image build and smoke-test outcomes: The CI workflow runs the python test suite first using cripts/check.sh. If the tests pass, github actions builds the container image with the tag batch-calculator:1.0. It then runs the docker smoke-check script. The final succesful run should show that all tests passed, the image built and the smoke test passed.
+URL: https://github.com/sydneyjanemagbanua-netizen/calculator/actions/runs/48294840901
+- Smoke fixture and expected-output check: The input fixture is smoke/smoe_test.csv and the handwritten expected output is smoke/expeced_smoke.csv. The script scripts/smoke_check.sh runs batch_runner.py inside the container and comparesits actual output against the expected csv. The fixture tests all four operatiosm, white spaces, division by zero and a successful calculation after error.
+- Failure handling: The CI steps run sequentially in the same job. If the python test fail, the workflow stops before building the image or runnig the smoke test. If the image builds but the actual csv output differs from the expected output, diff returns a none-zero exit status. The smoke-check script then exits unsuccesfully, causing the CI workflow to fail. This verifies the actual output rather than relying only on the container build or runner exit stattus.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 34565f6
+- Documented setup and commands tried: follwed the setup in README.md. test: python3 -m pytest -v
+conatiner build: podman build -t batch-calculator:1.0 .
+tested batch_runner, container batch runs, docker smoke_check script.
+- Outcome and any limitations: The local test suite passed. The normal batch processed 6 records sucessfully, while the mixed batch processed 8 records with 4 expected errors. The container produced the same expected reuslts. The smoke check successfully detected delibereatley incorrect expected output, the workflow passed. The developmnet tests were carried out in the existing working checkout.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
